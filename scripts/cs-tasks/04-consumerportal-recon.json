@@ -1,0 +1,8 @@
+{
+  "name": "ConsumerPortal — read-only recon & authz re-confirm",
+  "description": "CycleSoftware ConsumerPortal, authorized local grey-box test",
+  "company_ids": [1],
+  "turbo": false,
+  "task_mode": "goal",
+  "goal": "AUTHORIZED LOCAL TEST. Target: the ConsumerPortal at https://twsc.local/ (also www.twsc.local, api.twsc.local, repvelo.local). Read cs-context and cs-authz; honor the dev false-positive rules. READ-ONLY: GET only, no writes, no login brute force. Trees cs-consumer and cs-bundles-a/-b/-c are in your workspace; extract before analysis. Context: the consumer BOLA/IDOR class was already audited (see cs-authz) and found clean via ResourceAuthorizationService::validate_customer_ids; an empty list from a resolved-ids filter is NOT a finding. Deliverables: (1) ingest_source_surface + code_auth_matrix on ./cs-consumer; (2) re-confirm that single-resource endpoints route through the throwing guard, and surface any NEW route added since the audit that takes a principal/object id without it, as a candidate with file:line; (3) map the OAuth2 surface (scopes profile/global; client_credentials always global) and the api.twsc Basic-auth path. Record per cs-reporting; no live mutation."
+}

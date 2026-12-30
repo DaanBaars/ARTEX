@@ -1,0 +1,8 @@
+{
+  "name": "BackOffice — read-only recon & missing-permission map",
+  "description": "CycleSoftware BackOffice app, authorized local grey-box test",
+  "company_ids": [1],
+  "turbo": false,
+  "task_mode": "goal",
+  "goal": "AUTHORIZED LOCAL TEST. Target: the BackOffice application at https://s02.cyclesoftware.local/app/admin/ (external OAuth + email allowlist; an authenticated session will be provided later via the browser extension — do NOT attempt OAuth login yourself). Read cs-context and cs-authz; honor the dev false-positive rules. READ-ONLY: GET only, no writes, and NEVER trigger /app/admin/netwerk/ (changes the PRODUCTION router), RefactorController, deploy/PostCommit, secrets or account-reset routes. Trees cs-backoffice and cs-bundles-a/-b/-c are in your workspace; extract before analysis. Deliverables: (1) code_auth_matrix + ingest_source_surface on ./cs-backoffice; (2) list routes lacking requires_any_permission/employee_auth (default-open to any logged-in employee) and the most sensitive among them (settings, finance) as BFLA candidates with file:line; (3) note the dangerous endpoints above so the authenticated pass avoids them. Record with file:line per cs-reporting; no live mutation."
+}

@@ -1,0 +1,8 @@
+{
+  "name": "ConsumerPayment — read-only flow mapping",
+  "description": "CycleSoftware ConsumerPayment portal, authorized local grey-box test",
+  "company_ids": [1],
+  "turbo": false,
+  "task_mode": "goal",
+  "goal": "AUTHORIZED LOCAL TEST. Target: the ConsumerPayment portal at https://betalen.twsc.local/ (redirects to twsc.nl-local). Read cs-context and cs-authz; honor the dev false-positive rules. READ-ONLY and PAYMENT-SAFE: GET only, no writes, and CRITICALLY never send pay_test_mode_disabled=1 (it turns test mode off) and never create or confirm a payment — payments gate on account-ID, not environment, so a request could start a real transaction. Trees cs-consumer and cs-bundles-a/-b/-c are in your workspace; extract before analysis. Deliverables: (1) map the payment flow routes and state transitions in source (PaymentController.php:76,444) and which parameters influence test vs live mode; (2) identify the webhook/callback endpoints (PayNL, Mollie) and whether a signature is checked in the controller, as candidates with file:line; (3) do NOT exercise any payment or callback live in this pass. Record per cs-reporting."
+}
