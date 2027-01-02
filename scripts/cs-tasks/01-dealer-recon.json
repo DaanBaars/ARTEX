@@ -1,0 +1,8 @@
+{
+  "name": "Dealer — read-only recon & authz map",
+  "description": "CycleSoftware Dealer app, authorized local grey-box test",
+  "company_ids": [1],
+  "turbo": false,
+  "task_mode": "goal",
+  "goal": "AUTHORIZED LOCAL TEST (owner's own environment). Target: the Dealer application at https://s02.cyclesoftware.local/app/cs/ (also s01). Read the cs-context and cs-authz skills first; they contain the ground truth and the LOCAL dev false-positive rules (CSRF off, open IP gates, verbose errors are dev artifacts — do NOT report them). This task is READ-ONLY: GET requests only, no POST/PUT/DELETE, no login attempts (brute-force protection shares the operator's IP), no triggering of /app/cs/job/*, giant-tunnel, RefactorController or any admin/deploy/secrets/reset route. Source trees cs-dealer and cs-bundles-a/-b/-c are delivered as tarballs in your workspace: extract each (tar xzf <name>.tgz) before analysis. Deliverables: (1) run code_auth_matrix and ingest_source_surface on ./cs-dealer to map routes and auth; (2) identify routes on ApplicationKernel with no framework auth and controllers that read an id from route/GET/body and fetch without a tenant/ownership check (manual where-klantid scoping, never audited for Dealer) — record these as candidates with file:line, do NOT exploit; (3) confirm which mapped endpoints are reachable with GET on the live host; (4) list the highest-value authorization and injection candidates for a later authenticated pass. Record candidates as facts/hints with file:line; a finding needs live confirmation with a second account (later). Follow cs-reporting for anything you do record."
+}

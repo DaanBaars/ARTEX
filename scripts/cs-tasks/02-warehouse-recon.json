@@ -1,0 +1,8 @@
+{
+  "name": "Warehouse — read-only recon & SQLi candidates",
+  "description": "CycleSoftware Warehouse app, authorized local grey-box test",
+  "company_ids": [1],
+  "turbo": false,
+  "task_mode": "goal",
+  "goal": "AUTHORIZED LOCAL TEST. Target: the Warehouse application at https://s02.cyclesoftware.local/app/whm/ (shares the Dealer login). Read cs-context, cs-authz and cs-injection-xss first; honor the LOCAL dev false-positive rules. READ-ONLY: GET only, no writes, no login brute force, never trigger job runner/admin/deploy/secrets routes. Trees cs-warehouse and cs-bundles-a/-b/-c are in your workspace as tarballs; extract before analysis. Deliverables: (1) ingest_source_surface + code_auth_matrix on ./cs-warehouse; (2) trace the order_by SQLi candidates with code_taint_slice: ActivityController.php:92 -> ActivityLogModel.php:75, Inbound/OrderController.php:183 -> InboundOrderModel.php:460, ItemsController.php:233, AssortmentController.php:650 (order_by() only quotes identifiers when the string has a comma, QueryStatement.php:1675). Confirm the request path reaches the sink in source; do NOT send an injection write-payload in this read-only pass — record the exact parameter, route and file:line as a high-priority candidate for the authenticated pass; (3) map auth and tenant/branch scoping candidates. Record with file:line per cs-reporting."
+}
